@@ -14,6 +14,12 @@ class Client extends Model
         'notes',
     ];
 
+    // Enkripsi data sensitif client
+    protected $casts = [
+        'address' => 'encrypted',
+
+    ];
+
     public function user()
     {
         return $this->belongsTo(

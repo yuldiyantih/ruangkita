@@ -45,6 +45,9 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
 
+            // Enkripsi nomor telepon
+            'phone' => 'encrypted',
+
             'notify_messages' => 'boolean',
             'notify_progress' => 'boolean',
             'notify_schedule' => 'boolean',
