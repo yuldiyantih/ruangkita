@@ -770,7 +770,7 @@
 
                     <div class="forgot">
 
-                        <a href="#">
+                        <a href="{{ route('password.request') }}">
                             Lupa password?
                         </a>
 

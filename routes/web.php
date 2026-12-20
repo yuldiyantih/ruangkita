@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\PasswordController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\ClientProjectController;
 use App\Http\Controllers\Admin\ArAssetController;
@@ -45,6 +46,11 @@ Route::get('/test', function () {
 // AUTH
 // =========================
 
+
+// =========================
+// AUTH
+// =========================
+
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
@@ -57,7 +63,24 @@ Route::get('/register', [AuthController::class, 'showRegister'])
 Route::post('/register', [AuthController::class, 'register'])
     ->name('register.store');
 
+// =========================
+// FORGOT PASSWORD
+// =========================
 
+Route::middleware('guest')->group(function () {
+
+    Route::get('/forgot-password', [PasswordController::class, 'showForgotForm'])
+        ->name('password.request');
+
+    Route::post('/forgot-password', [PasswordController::class, 'sendResetLink'])
+        ->name('password.email');
+
+    Route::get('/reset-password/{token}', [PasswordController::class, 'showResetForm'])
+        ->name('password.reset');
+
+    Route::post('/reset-password', [PasswordController::class, 'resetPassword'])
+        ->name('password.update');
+});
 
 /*
 |--------------------------------------------------------------------------
